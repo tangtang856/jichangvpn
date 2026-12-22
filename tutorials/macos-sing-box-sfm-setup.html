@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>macOS 使用 sing-box（SFM）导入机场节点教程 | jichangvpn.wiki</title>
+    <meta name="description" content="sing-box（SFM）轻量省资源且原生支持 VLESS Reality 与 Hysteria2，本文演示在 macOS 上导入远程 Profile 并启动分流。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/tutorials/macos-sing-box-sfm-setup.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <meta property="og:site_name" content="jichangvpn.wiki" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="macOS 使用 sing-box（SFM）导入机场节点教程" />
+    <meta property="og:description" content="sing-box（SFM）轻量省资源且原生支持 VLESS Reality 与 Hysteria2，本文演示在 macOS 上导入远程 Profile 并启动分流。" />
+    <meta property="og:url" content="https://jichangvpn.wiki/tutorials/macos-sing-box-sfm-setup.html" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"macOS 使用 sing-box（SFM）导入机场节点教程","description":"sing-box（SFM）轻量省资源且原生支持 VLESS Reality 与 Hysteria2，本文演示在 macOS 上导入远程 Profile 并启动分流。","step":[{"@type":"HowToStep","position":1,"name":"步骤 1","text":"从官方渠道安装 sing-box for macOS（SFM）并允许添加系统网络扩展权限。"},{"@type":"HowToStep","position":2,"name":"步骤 2","text":"进入 Profiles 标签页，点击新建 → Type 选择 Remote，填入机场提供的 sing-box 订阅链接。"},{"@type":"HowToStep","position":3,"name":"步骤 3","text":"开启 Auto Update 自动更新并保存，回到 Dashboard 选中该 Profile。"},{"@type":"HowToStep","position":4,"name":"步骤 4","text":"点击 Enable 启动连接，并在 Groups 页面切换所需的地区节点。"}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="../knowledge/index.html">知识库</a>
+          <a href="index.html" aria-current="page">使用教程</a>
+          <a href="../blog/index.html">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="index.html" aria-current="page">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html">使用教程</a></li>
+          <li><span aria-current="page">macOS 使用 sing-box（SFM）导入机场节点教程</span></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta">
+              <span class="badge">使用教程</span>
+              <span class="badge badge-ok">macOS</span>
+              <span class="badge badge-muted">标准配置 · 约 6 分钟</span>
+            </div>
+            <h1>macOS 使用 sing-box（SFM）导入机场节点教程</h1>
+            <p class="lead">sing-box（SFM）轻量省资源且原生支持 VLESS Reality 与 Hysteria2，本文演示在 macOS 上导入远程 Profile 并启动分流。</p>
+            <div class="article-meta"><span>更新日期：2026-12-15</span><span>适用平台：macOS</span></div>
+          </header>
+
+          <section class="callout">
+            <h2>操作前提示</h2>
+            <p style="margin:0;">SFM 内存占用很低，非常适合长期挂在后台的轻薄本用户。</p>
+          </section>
+
+          <div class="prose">
+            <h2>分步操作流程</h2>
+            <ol>
+              <li>从官方渠道安装 sing-box for macOS（SFM）并允许添加系统网络扩展权限。</li>
+              <li>进入 Profiles 标签页，点击新建 → Type 选择 Remote，填入机场提供的 sing-box 订阅链接。</li>
+              <li>开启 Auto Update 自动更新并保存，回到 Dashboard 选中该 Profile。</li>
+              <li>点击 Enable 启动连接，并在 Groups 页面切换所需的地区节点。</li>
+            </ol>
+
+            <h2>配套机场与延伸阅读</h2>
+            <p>如果尚未准备好订阅链接，可先前往<a href="../recommendations/index.html">15 家首选机场推荐</a>或<a href="../rankings/index.html">价格与流量排行榜</a>挑选适合自己预算的月付方案；需要了解线路与协议区别可阅读<a href="../knowledge/iepl-relay-vs-direct.html">直连、公网中转与 IEPL 专线对比</a>及<a href="../knowledge/proxy-protocols-guide.html">主流代理协议指南</a>。</p>
+          </div>
+
+          <section style="margin-top: 1.75rem;">
+            <h2 style="font-size: 1.15rem; margin: 0 0 0.75rem;">常见问题排查</h2>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>启用 SFM 时系统提示需要批准系统扩展怎么办？</summary>
+                <p>打开「系统设置 → 隐私与安全性」，在底部找到被拦截的系统扩展并点击「允许」。</p>
+              </details>
+            </div>
+          </section>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="ios-shadowrocket-auto-switch.html">
+                <span>更多教程 · iOS</span>
+                <strong>Shadowrocket 设置自动测速切节点与备用机场教程</strong>
+              </a>
+              <a class="related-link" href="../reviews/laddercloud-review.html">
+                <span>配套机场 #12</span>
+                <strong>梯子云 LadderCloud 测评：¥25 / 月起 · 125 GB / 月</strong>
+              </a>
+              <a class="related-link" href="../blog/cn2-gia-vs-iepl-compare.html">
+                <span>相关专题 · 线路与测速</span>
+                <strong>CN2 GIA 公网优化与 IEPL 内网专线谁更稳？</strong>
+              </a>
+              <a class="related-link" href="../rankings/index.html">
+                <span>横向比价</span>
+                <strong>2027 机场排行：15 家品牌价格、月流量与单 GB 均价榜</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="macos-surge-quickstart.html">
+              <span class="pager-label">← 上一篇教程 (#11)</span>
+              <span class="pager-title">macOS Surge 基础订阅导入与增强模式配置教程</span>
+            </a>
+            <a class="pager-card is-next" href="macos-terminal-brew-proxy.html">
+              <span class="pager-label">下一篇教程 (#13) →</span>
+              <span class="pager-title">macOS 终端与 Homebrew / Git 走本地代理加速教程</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回全部 30 篇教程</a><a href="../recommendations/index.html">机场推荐</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

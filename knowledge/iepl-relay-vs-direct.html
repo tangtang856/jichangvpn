@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>直连、公网中转与 IEPL 专线区别详解：机场线路科普 | jichangvpn.wiki</title>
+    <meta name="description" content="用通俗语言解释机场节点常见的直连、国内 BGP 公网中转与 IEPL/IPLC 专线三种线路架构，对比延迟、晚高峰稳定性与价格区间。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/knowledge/iepl-relay-vs-direct.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="index.html" aria-current="page">知识库</a>
+          <a href="../tutorials/index.html">使用教程</a>
+          <a href="../blog/index.html">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="index.html" aria-current="page">知识库</a></li>
+          <li><a href="../tutorials/index.html">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol><li><a href="../index.html">首页</a></li><li><a href="index.html">知识库</a></li><li><span aria-current="page">直连、公网中转与 IEPL 专线区别</span></li></ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta"><span class="badge">知识库</span><span class="badge badge-muted">线路架构 · 入门</span></div>
+            <h1>直连、公网中转与 IEPL 专线有什么区别？一张图看懂机场线路</h1>
+            <p class="lead">为什么同样标着「香港节点」，有的晚高峰卡顿断流，有的却依然稳定？核心差异在于跨境传输路径。</p>
+            <div class="article-meta"><span>发布：2026-12-05</span><span>更新：2026-12-19</span></div>
+          </header>
+
+          <figure class="article-cover">
+            <img src="../images/diagram-routing-iepl-vs-direct.svg" alt="深色直连、公网中转与 IEPL 专线路径对比图" width="800" height="420" loading="eager" />
+            <figcaption>图：直连、公网中转与 IEPL 专线在跨境传输路径上的核心差异</figcaption>
+          </figure>
+
+          <section class="callout">
+            <h2>核心概念速览</h2>
+            <p style="margin: 0;"><strong>直连</strong>走普通国际公网，便宜但晚高峰易拥堵；<strong>公网中转</strong>借由国内 BGP 入口转发，性价比均衡；<strong>IEPL/IPLC 专线</strong>走点对点跨境专用链路，延迟抖动最小但成本更高。</p>
+          </section>
+
+          <div class="prose">
+            <table>
+              <thead><tr><th>维度</th><th>普通直连</th><th>国内 BGP 中转</th><th>IEPL / IPLC 专线</th></tr></thead>
+              <tbody>
+                <tr><td>晚高峰稳定性</td><td>较弱</td><td>中等偏上</td><td>高（低丢包低抖动）</td></tr>
+                <tr><td>参考价格区间</td><td>约 ¥10/月以内</td><td>约 ¥12–¥25/月</td><td>约 ¥25–¥50+/月</td></tr>
+                <tr><td>适用场景</td><td>非高峰下载/备用</td><td>新手入门/日常浏览</td><td>远程办公/长期主力</td></tr>
+              </tbody>
+            </table>
+            <p>进一步了解协议差异请阅读<a href="proxy-protocols-guide.html">主流代理协议对比</a>，或直接前往<a href="../recommendations/index.html">首选机场推荐</a>按场景挑选。</p>
+          </div>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="proxy-protocols-guide.html">
+                <span>知识库关联</span>
+                <strong>主流代理协议对比：Shadowsocks、Trojan、VLESS 与 Hysteria2 怎么选</strong>
+              </a>
+              <a class="related-link" href="../recommendations/index.html">
+                <span>选型直达</span>
+                <strong>首选机场推荐：15 家机场节点价格与流量方案</strong>
+              </a>
+              <a class="related-link" href="../reviews/breezenet-review.html">
+                <span>热门实测 #1</span>
+                <strong>微风网络 Breezenet 深度测评：¥8/月 200GB IEPL 专线</strong>
+              </a>
+              <a class="related-link" href="../blog/how-to-choose-preferred-airport.html">
+                <span>避坑指南</span>
+                <strong>2027 首选机场推荐选购框架：普通读者避开踩坑的 6 个检查点</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="index.html">
+              <span class="pager-label">← 返回知识库</span>
+              <span class="pager-title">浏览全部机场节点基础词条</span>
+            </a>
+            <a class="pager-card is-next" href="proxy-protocols-guide.html">
+              <span class="pager-label">下一篇词条 →</span>
+              <span class="pager-title">主流代理协议对比：Shadowsocks、Trojan、VLESS 与 Hysteria2 怎么选</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回知识库</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

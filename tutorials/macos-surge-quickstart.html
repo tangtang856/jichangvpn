@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>macOS Surge 基础订阅导入与增强模式配置教程 | jichangvpn.wiki</title>
+    <meta name="description" content="面向希望深度掌控网络分流与抓包诊断的 Mac 用户，介绍 Surge 导入机场托管配置、切换出站模式与启用增强模式的要点。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/tutorials/macos-surge-quickstart.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <meta property="og:site_name" content="jichangvpn.wiki" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="macOS Surge 基础订阅导入与增强模式配置教程" />
+    <meta property="og:description" content="面向希望深度掌控网络分流与抓包诊断的 Mac 用户，介绍 Surge 导入机场托管配置、切换出站模式与启用增强模式的要点。" />
+    <meta property="og:url" content="https://jichangvpn.wiki/tutorials/macos-surge-quickstart.html" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"macOS Surge 基础订阅导入与增强模式配置教程","description":"面向希望深度掌控网络分流与抓包诊断的 Mac 用户，介绍 Surge 导入机场托管配置、切换出站模式与启用增强模式的要点。","step":[{"@type":"HowToStep","position":1,"name":"步骤 1","text":"从机场用户面板复制专门的 Surge 托管订阅链接（或标准节点列表地址）。"},{"@type":"HowToStep","position":2,"name":"步骤 2","text":"打开 Surge for Mac，在菜单栏选择「配置 → 从 URL 安装配置」并粘贴链接。"},{"@type":"HowToStep","position":3,"name":"步骤 3","text":"在出站模式中选择「规则判定（Rule-Based Proxy）」，确认直连与代理策略组无异常。"},{"@type":"HowToStep","position":4,"name":"步骤 4","text":"勾选「设置为系统代理」，如需接管终端与虚拟机流量则同时开启「增强模式」。"}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="../knowledge/index.html">知识库</a>
+          <a href="index.html" aria-current="page">使用教程</a>
+          <a href="../blog/index.html">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="index.html" aria-current="page">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html">使用教程</a></li>
+          <li><span aria-current="page">macOS Surge 基础订阅导入与增强模式配置教程</span></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta">
+              <span class="badge">使用教程</span>
+              <span class="badge badge-ok">macOS</span>
+              <span class="badge badge-muted">进阶规则 · 约 8 分钟</span>
+            </div>
+            <h1>macOS Surge 基础订阅导入与增强模式配置教程</h1>
+            <p class="lead">面向希望深度掌控网络分流与抓包诊断的 Mac 用户，介绍 Surge 导入机场托管配置、切换出站模式与启用增强模式的要点。</p>
+            <div class="article-meta"><span>更新日期：2026-12-17</span><span>适用平台：macOS</span></div>
+          </header>
+
+          <section class="callout">
+            <h2>操作前提示</h2>
+            <p style="margin:0;">Surge 的「请求查看器」可以直观看到每个域名命中了哪条分流规则，非常适合排查流媒体或 AI 服务分流问题。</p>
+          </section>
+
+          <div class="prose">
+            <h2>分步操作流程</h2>
+            <ol>
+              <li>从机场用户面板复制专门的 Surge 托管订阅链接（或标准节点列表地址）。</li>
+              <li>打开 Surge for Mac，在菜单栏选择「配置 → 从 URL 安装配置」并粘贴链接。</li>
+              <li>在出站模式中选择「规则判定（Rule-Based Proxy）」，确认直连与代理策略组无异常。</li>
+              <li>勾选「设置为系统代理」，如需接管终端与虚拟机流量则同时开启「增强模式」。</li>
+            </ol>
+
+            <h2>配套机场与延伸阅读</h2>
+            <p>如果尚未准备好订阅链接，可先前往<a href="../recommendations/index.html">15 家首选机场推荐</a>或<a href="../rankings/index.html">价格与流量排行榜</a>挑选适合自己预算的月付方案；需要了解线路与协议区别可阅读<a href="../knowledge/iepl-relay-vs-direct.html">直连、公网中转与 IEPL 专线对比</a>及<a href="../knowledge/proxy-protocols-guide.html">主流代理协议指南</a>。</p>
+          </div>
+
+          <section style="margin-top: 1.75rem;">
+            <h2 style="font-size: 1.15rem; margin: 0 0 0.75rem;">常见问题排查</h2>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>机场后台没有单独提供 Surge 订阅怎么办？</summary>
+                <p>可将 Clash 节点提取或通过自建/可信的订阅转换服务转为 Surge 格式，注意切勿把订阅链接提交给来源不明的公共网站。</p>
+              </details>
+            </div>
+          </section>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="ios-shadowrocket-quickstart.html">
+                <span>更多教程 · iOS</span>
+                <strong>iPhone / iPad 小火箭（Shadowrocket）扫码导入与规则分流教程</strong>
+              </a>
+              <a class="related-link" href="../reviews/flyv-review.html">
+                <span>配套机场 #11</span>
+                <strong>飞V 测评：¥4.9 / 月起 · 100 GB / 月</strong>
+              </a>
+              <a class="related-link" href="../blog/iepl-vs-iplc-difference.html">
+                <span>相关专题 · 线路与测速</span>
+                <strong>IEPL 与 IPLC 跨境专线有什么区别？普通用户需要纠结吗</strong>
+              </a>
+              <a class="related-link" href="../rankings/index.html">
+                <span>横向比价</span>
+                <strong>2027 机场排行：15 家品牌价格、月流量与单 GB 均价榜</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="macos-stash-rules-setup.html">
+              <span class="pager-label">← 上一篇教程 (#10)</span>
+              <span class="pager-title">macOS 使用 Stash 导入机场订阅与策略组配置指南</span>
+            </a>
+            <a class="pager-card is-next" href="macos-sing-box-sfm-setup.html">
+              <span class="pager-label">下一篇教程 (#12) →</span>
+              <span class="pager-title">macOS 使用 sing-box（SFM）导入机场节点教程</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回全部 30 篇教程</a><a href="../recommendations/index.html">机场推荐</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

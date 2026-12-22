@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Android 使用 v2rayNG 导入机场订阅与分应用代理教程 | jichangvpn.wiki</title>
+    <meta name="description" content="v2rayNG 轻量稳定、几乎适配所有安卓机型，本文讲解导入通用订阅、开启绕过局域网与大陆地址及配置分应用代理。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/tutorials/android-v2rayng-setup.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <meta property="og:site_name" content="jichangvpn.wiki" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Android 使用 v2rayNG 导入机场订阅与分应用代理教程" />
+    <meta property="og:description" content="v2rayNG 轻量稳定、几乎适配所有安卓机型，本文讲解导入通用订阅、开启绕过局域网与大陆地址及配置分应用代理。" />
+    <meta property="og:url" content="https://jichangvpn.wiki/tutorials/android-v2rayng-setup.html" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Android 使用 v2rayNG 导入机场订阅与分应用代理教程","description":"v2rayNG 轻量稳定、几乎适配所有安卓机型，本文讲解导入通用订阅、开启绕过局域网与大陆地址及配置分应用代理。","step":[{"@type":"HowToStep","position":1,"name":"步骤 1","text":"安装最新版 v2rayNG，点击左上角菜单 →「订阅分组设置」→ 右上角「+」粘贴机场通用订阅 URL 并保存。"},{"@type":"HowToStep","position":2,"name":"步骤 2","text":"回到主界面点击右上角「⋮ → 更新订阅」，拉取全部节点后点击「测试全部配置真连接」。"},{"@type":"HowToStep","position":3,"name":"步骤 3","text":"进入「设置 → 路由设置」，将预定义规则选为「绕过局域网及大陆地址」。"},{"@type":"HowToStep","position":4,"name":"步骤 4","text":"选中延迟最低的有效节点，点击右下角 V 字按钮启动连接。"}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="../knowledge/index.html">知识库</a>
+          <a href="index.html" aria-current="page">使用教程</a>
+          <a href="../blog/index.html">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="index.html" aria-current="page">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html">使用教程</a></li>
+          <li><span aria-current="page">Android 使用 v2rayNG 导入机场订阅与分应用代理教程</span></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta">
+              <span class="badge">使用教程</span>
+              <span class="badge badge-ok">Android</span>
+              <span class="badge badge-muted">新手友好 · 约 5 分钟</span>
+            </div>
+            <h1>Android 使用 v2rayNG 导入机场订阅与分应用代理教程</h1>
+            <p class="lead">v2rayNG 轻量稳定、几乎适配所有安卓机型，本文讲解导入通用订阅、开启绕过局域网与大陆地址及配置分应用代理。</p>
+            <div class="article-meta"><span>更新日期：2026-12-19</span><span>适用平台：Android</span></div>
+          </header>
+
+          <section class="callout">
+            <h2>操作前提示</h2>
+            <p style="margin:0;">v2rayNG 的「真连接测试」比普通 TCP Ping 更能准确判断节点是否真实可用。</p>
+          </section>
+
+          <div class="prose">
+            <h2>分步操作流程</h2>
+            <ol>
+              <li>安装最新版 v2rayNG，点击左上角菜单 →「订阅分组设置」→ 右上角「+」粘贴机场通用订阅 URL 并保存。</li>
+              <li>回到主界面点击右上角「⋮ → 更新订阅」，拉取全部节点后点击「测试全部配置真连接」。</li>
+              <li>进入「设置 → 路由设置」，将预定义规则选为「绕过局域网及大陆地址」。</li>
+              <li>选中延迟最低的有效节点，点击右下角 V 字按钮启动连接。</li>
+            </ol>
+
+            <h2>配套机场与延伸阅读</h2>
+            <p>如果尚未准备好订阅链接，可先前往<a href="../recommendations/index.html">15 家首选机场推荐</a>或<a href="../rankings/index.html">价格与流量排行榜</a>挑选适合自己预算的月付方案；需要了解线路与协议区别可阅读<a href="../knowledge/iepl-relay-vs-direct.html">直连、公网中转与 IEPL 专线对比</a>及<a href="../knowledge/proxy-protocols-guide.html">主流代理协议指南</a>。</p>
+          </div>
+
+          <section style="margin-top: 1.75rem;">
+            <h2 style="font-size: 1.15rem; margin: 0 0 0.75rem;">常见问题排查</h2>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>v2rayNG 真连接测试全部显示 -1ms？</summary>
+                <p>先确认手机系统时间准确，再尝试更新订阅或切换其他机场入口节点。</p>
+              </details>
+            </div>
+          </section>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="android-per-app-proxy.html">
+                <span>更多教程 · Android</span>
+                <strong>Android 手机设置「分应用代理」让国内 App 完全直连教程</strong>
+              </a>
+              <a class="related-link" href="../reviews/dalaoyun-review.html">
+                <span>配套机场 #4</span>
+                <strong>大佬云 测评：¥18 / 月起 · 180 GB / 月</strong>
+              </a>
+              <a class="related-link" href="../blog/github-developer-acceleration.html">
+                <span>相关专题 · 流媒体与AI解锁</span>
+                <strong>开发者加速指南：GitHub、Docker Hub 与 npm 稳定拉取方案</strong>
+              </a>
+              <a class="related-link" href="../rankings/index.html">
+                <span>横向比价</span>
+                <strong>2027 机场排行：15 家品牌价格、月流量与单 GB 均价榜</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="android-clash-meta-setup.html">
+              <span class="pager-label">← 上一篇教程 (#19)</span>
+              <span class="pager-title">Android 使用 Clash Meta for Android 导入订阅与分流教程</span>
+            </a>
+            <a class="pager-card is-next" href="android-flclash-setup.html">
+              <span class="pager-label">下一篇教程 (#21) →</span>
+              <span class="pager-title">Android 安装 FlClash 与一键切换节点教程</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回全部 30 篇教程</a><a href="../recommendations/index.html">机场推荐</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>iPhone / iPad 小火箭（Shadowrocket）扫码导入与规则分流教程 | jichangvpn.wiki</title>
+    <meta name="description" content="iOS 最普及的代理工具 Shadowrocket 完整新手教程：扫码导入订阅、设置「配置」分流、开启自动更新与延迟测试。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/tutorials/ios-shadowrocket-quickstart.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <meta property="og:site_name" content="jichangvpn.wiki" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="iPhone / iPad 小火箭（Shadowrocket）扫码导入与规则分流教程" />
+    <meta property="og:description" content="iOS 最普及的代理工具 Shadowrocket 完整新手教程：扫码导入订阅、设置「配置」分流、开启自动更新与延迟测试。" />
+    <meta property="og:url" content="https://jichangvpn.wiki/tutorials/ios-shadowrocket-quickstart.html" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"iPhone / iPad 小火箭（Shadowrocket）扫码导入与规则分流教程","description":"iOS 最普及的代理工具 Shadowrocket 完整新手教程：扫码导入订阅、设置「配置」分流、开启自动更新与延迟测试。","step":[{"@type":"HowToStep","position":1,"name":"步骤 1","text":"使用非国区 Apple ID 在 App Store 下载安装 Shadowrocket。"},{"@type":"HowToStep","position":2,"name":"步骤 2","text":"打开机场后台找到订阅二维码，在 Shadowrocket 首页点击左上角扫一扫图标直接导入。"},{"@type":"HowToStep","position":3,"name":"步骤 3","text":"点击底部「全局路由」，务必将其从「代理」修改为「配置（Config）」，确保国内 App 直连不耗流量。"},{"@type":"HowToStep","position":4,"name":"步骤 4","text":"点击「连通性测试」挑选延迟较低的节点，打开顶部连接开关并同意添加 VPN 描述文件。"}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="../knowledge/index.html">知识库</a>
+          <a href="index.html" aria-current="page">使用教程</a>
+          <a href="../blog/index.html">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="index.html" aria-current="page">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html">使用教程</a></li>
+          <li><span aria-current="page">iPhone / iPad 小火箭（Shadowrocket）扫码导入与规则分流教程</span></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta">
+              <span class="badge">使用教程</span>
+              <span class="badge badge-ok">iOS</span>
+              <span class="badge badge-muted">新手友好 · 约 5 分钟</span>
+            </div>
+            <h1>iPhone / iPad 小火箭（Shadowrocket）扫码导入与规则分流教程</h1>
+            <p class="lead">iOS 最普及的代理工具 Shadowrocket 完整新手教程：扫码导入订阅、设置「配置」分流、开启自动更新与延迟测试。</p>
+            <div class="article-meta"><span>更新日期：2026-12-21</span><span>适用平台：iOS</span></div>
+          </header>
+
+          <section class="callout">
+            <h2>操作前提示</h2>
+            <p style="margin:0;">在「设置 → 订阅」中开启「打开时更新」，每次打开 App 都会自动同步最新节点。</p>
+          </section>
+
+          <div class="prose">
+            <h2>分步操作流程</h2>
+            <ol>
+              <li>使用非国区 Apple ID 在 App Store 下载安装 Shadowrocket。</li>
+              <li>打开机场后台找到订阅二维码，在 Shadowrocket 首页点击左上角扫一扫图标直接导入。</li>
+              <li>点击底部「全局路由」，务必将其从「代理」修改为「配置（Config）」，确保国内 App 直连不耗流量。</li>
+              <li>点击「连通性测试」挑选延迟较低的节点，打开顶部连接开关并同意添加 VPN 描述文件。</li>
+            </ol>
+
+            <h2>配套机场与延伸阅读</h2>
+            <p>如果尚未准备好订阅链接，可先前往<a href="../recommendations/index.html">15 家首选机场推荐</a>或<a href="../rankings/index.html">价格与流量排行榜</a>挑选适合自己预算的月付方案；需要了解线路与协议区别可阅读<a href="../knowledge/iepl-relay-vs-direct.html">直连、公网中转与 IEPL 专线对比</a>及<a href="../knowledge/proxy-protocols-guide.html">主流代理协议指南</a>。</p>
+          </div>
+
+          <section style="margin-top: 1.75rem;">
+            <h2 style="font-size: 1.15rem; margin: 0 0 0.75rem;">常见问题排查</h2>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>Shadowrocket 测速显示全部超时但其实能上网？</summary>
+                <p>进入「设置 → 延迟测试方法」，将默认的 TCP 改为 CONNECT（URL 测试）即可准确反映节点连通性。</p>
+              </details>
+            </div>
+          </section>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="ios-quantumult-x-setup.html">
+                <span>更多教程 · iOS</span>
+                <strong>iOS Quantumult X 订阅解析与基础分流配置指南</strong>
+              </a>
+              <a class="related-link" href="../reviews/lingdong-review.html">
+                <span>配套机场 #14</span>
+                <strong>灵动云 测评：¥20 / 月起 · 100 GB / 月</strong>
+              </a>
+              <a class="related-link" href="../blog/routing-detour-diagnosis.html">
+                <span>相关专题 · 线路与测速</span>
+                <strong>为什么香港节点延迟却高达 200ms？绕路路由识别与避坑</strong>
+              </a>
+              <a class="related-link" href="../rankings/index.html">
+                <span>横向比价</span>
+                <strong>2027 机场排行：15 家品牌价格、月流量与单 GB 均价榜</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="macos-terminal-brew-proxy.html">
+              <span class="pager-label">← 上一篇教程 (#13)</span>
+              <span class="pager-title">macOS 终端与 Homebrew / Git 走本地代理加速教程</span>
+            </a>
+            <a class="pager-card is-next" href="ios-shadowrocket-auto-switch.html">
+              <span class="pager-label">下一篇教程 (#15) →</span>
+              <span class="pager-title">Shadowrocket 设置自动测速切节点与备用机场教程</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回全部 30 篇教程</a><a href="../recommendations/index.html">机场推荐</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

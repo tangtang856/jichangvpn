@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>iOS 使用 Stash 导入机场订阅与流媒体分流教程 | jichangvpn.wiki</title>
+    <meta name="description" content="Stash 完美兼容 Clash 订阅格式，本文演示在 iPhone 上导入订阅、按策略组为 Netflix 与 ChatGPT 指定独立地区节点。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/tutorials/ios-stash-setup.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <meta property="og:site_name" content="jichangvpn.wiki" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="iOS 使用 Stash 导入机场订阅与流媒体分流教程" />
+    <meta property="og:description" content="Stash 完美兼容 Clash 订阅格式，本文演示在 iPhone 上导入订阅、按策略组为 Netflix 与 ChatGPT 指定独立地区节点。" />
+    <meta property="og:url" content="https://jichangvpn.wiki/tutorials/ios-stash-setup.html" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"iOS 使用 Stash 导入机场订阅与流媒体分流教程","description":"Stash 完美兼容 Clash 订阅格式，本文演示在 iPhone 上导入订阅、按策略组为 Netflix 与 ChatGPT 指定独立地区节点。","step":[{"@type":"HowToStep","position":1,"name":"步骤 1","text":"在 iPhone 安装 Stash，进入首页点击「配置文件 → 从 URL 下载」并粘贴机场 Clash 订阅。"},{"@type":"HowToStep","position":2,"name":"步骤 2","text":"切换至「策略组」页，为「流媒体 / 国际媒体」选择解锁地区节点，为「AI 服务」选择日/新/美节点。"},{"@type":"HowToStep","position":3,"name":"步骤 3","text":"确认顶部运行模式为「规则模式」，回到首页点击「启动」。"},{"@type":"HowToStep","position":4,"name":"步骤 4","text":"在「请求」页实时观察分流命中情况，确认国内常用 App 均显示 DIRECT。"}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="../knowledge/index.html">知识库</a>
+          <a href="index.html" aria-current="page">使用教程</a>
+          <a href="../blog/index.html">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="index.html" aria-current="page">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html">使用教程</a></li>
+          <li><span aria-current="page">iOS 使用 Stash 导入机场订阅与流媒体分流教程</span></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta">
+              <span class="badge">使用教程</span>
+              <span class="badge badge-ok">iOS</span>
+              <span class="badge badge-muted">标准配置 · 约 5 分钟</span>
+            </div>
+            <h1>iOS 使用 Stash 导入机场订阅与流媒体分流教程</h1>
+            <p class="lead">Stash 完美兼容 Clash 订阅格式，本文演示在 iPhone 上导入订阅、按策略组为 Netflix 与 ChatGPT 指定独立地区节点。</p>
+            <div class="article-meta"><span>更新日期：2026-12-17</span><span>适用平台：iOS</span></div>
+          </header>
+
+          <section class="callout">
+            <h2>操作前提示</h2>
+            <p style="margin:0;">Stash 支持实时流量仪表盘，可清晰查看当日消耗了多少节点流量。</p>
+          </section>
+
+          <div class="prose">
+            <h2>分步操作流程</h2>
+            <ol>
+              <li>在 iPhone 安装 Stash，进入首页点击「配置文件 → 从 URL 下载」并粘贴机场 Clash 订阅。</li>
+              <li>切换至「策略组」页，为「流媒体 / 国际媒体」选择解锁地区节点，为「AI 服务」选择日/新/美节点。</li>
+              <li>确认顶部运行模式为「规则模式」，回到首页点击「启动」。</li>
+              <li>在「请求」页实时观察分流命中情况，确认国内常用 App 均显示 DIRECT。</li>
+            </ol>
+
+            <h2>配套机场与延伸阅读</h2>
+            <p>如果尚未准备好订阅链接，可先前往<a href="../recommendations/index.html">15 家首选机场推荐</a>或<a href="../rankings/index.html">价格与流量排行榜</a>挑选适合自己预算的月付方案；需要了解线路与协议区别可阅读<a href="../knowledge/iepl-relay-vs-direct.html">直连、公网中转与 IEPL 专线对比</a>及<a href="../knowledge/proxy-protocols-guide.html">主流代理协议指南</a>。</p>
+          </div>
+
+          <section style="margin-top: 1.75rem;">
+            <h2 style="font-size: 1.15rem; margin: 0 0 0.75rem;">常见问题排查</h2>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>为什么某些海外 App 还是提示地区不可用？</summary>
+                <p>在 Stash「策略组」中为该服务单独切换到标注支持解锁的日本、新加坡或美国节点后重启目标 App。</p>
+              </details>
+            </div>
+          </section>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="android-clash-meta-setup.html">
+                <span>更多教程 · Android</span>
+                <strong>Android 使用 Clash Meta for Android 导入订阅与分流教程</strong>
+              </a>
+              <a class="related-link" href="../reviews/tiaotiaoyu-review.html">
+                <span>配套机场 #16</span>
+                <strong>跳跳鱼加速器 测评：本站永久 6 折 · 不限流量上限</strong>
+              </a>
+              <a class="related-link" href="../blog/claude-access-anti-ban-tips.html">
+                <span>相关专题 · 流媒体与AI解锁</span>
+                <strong>访问 Claude 如何选节点？保持出口 IP 稳定与防风控实操</strong>
+              </a>
+              <a class="related-link" href="../rankings/index.html">
+                <span>横向比价</span>
+                <strong>2027 机场排行：15 家品牌价格、月流量与单 GB 均价榜</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="ios-shadowrocket-auto-switch.html">
+              <span class="pager-label">← 上一篇教程 (#15)</span>
+              <span class="pager-title">Shadowrocket 设置自动测速切节点与备用机场教程</span>
+            </a>
+            <a class="pager-card is-next" href="ios-quantumult-x-setup.html">
+              <span class="pager-label">下一篇教程 (#17) →</span>
+              <span class="pager-title">iOS Quantumult X 订阅解析与基础分流配置指南</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回全部 30 篇教程</a><a href="../recommendations/index.html">机场推荐</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

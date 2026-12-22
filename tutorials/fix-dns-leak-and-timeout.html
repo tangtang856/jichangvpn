@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>节点全超时、网页打不开与 DNS 泄露排查修复完全教程 | jichangvpn.wiki</title>
+    <meta name="description" content="遇到所有节点显示 Timeout、能连上但打不开网页或疑似 DNS 泄露？按这份 4 步排查清单，90% 的日常故障都能在 3 分钟内定位。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/tutorials/fix-dns-leak-and-timeout.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <meta property="og:site_name" content="jichangvpn.wiki" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="节点全超时、网页打不开与 DNS 泄露排查修复完全教程" />
+    <meta property="og:description" content="遇到所有节点显示 Timeout、能连上但打不开网页或疑似 DNS 泄露？按这份 4 步排查清单，90% 的日常故障都能在 3 分钟内定位。" />
+    <meta property="og:url" content="https://jichangvpn.wiki/tutorials/fix-dns-leak-and-timeout.html" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"节点全超时、网页打不开与 DNS 泄露排查修复完全教程","description":"遇到所有节点显示 Timeout、能连上但打不开网页或疑似 DNS 泄露？按这份 4 步排查清单，90% 的日常故障都能在 3 分钟内定位。","step":[{"@type":"HowToStep","position":1,"name":"步骤 1","text":"第一步核对系统时间：确保电脑/手机开启「自动设置时间与时区」，时间误差超过 60 秒会导致多数协议握手失败。"},{"@type":"HowToStep","position":2,"name":"步骤 2","text":"第二步排查软件冲突：确认没有同时开启两个代理客户端、浏览器代理插件（如 SwitchyOmega 残留）或杀毒软件拦截。"},{"@type":"HowToStep","position":3,"name":"步骤 3","text":"第三步更新订阅与切换节点：在客户端刷新最新订阅，测试是否仅单个入口维护，并尝试切换不同协议节点。"},{"@type":"HowToStep","position":4,"name":"步骤 4","text":"第四步检查 DNS 设置：在客户端启用 Fake-IP 或加密 DNS（DoH/DoT），避免本地 ISP 的 DNS 污染导致域名解析错误。"}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="../knowledge/index.html">知识库</a>
+          <a href="index.html" aria-current="page">使用教程</a>
+          <a href="../blog/index.html">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="index.html" aria-current="page">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html">使用教程</a></li>
+          <li><span aria-current="page">节点全超时、网页打不开与 DNS 泄露排查修复完全教程</span></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta">
+              <span class="badge">使用教程</span>
+              <span class="badge badge-ok">分流与排障</span>
+              <span class="badge badge-muted">新手友好 · 约 6 分钟</span>
+            </div>
+            <h1>节点全超时、网页打不开与 DNS 泄露排查修复完全教程</h1>
+            <p class="lead">遇到所有节点显示 Timeout、能连上但打不开网页或疑似 DNS 泄露？按这份 4 步排查清单，90% 的日常故障都能在 3 分钟内定位。</p>
+            <div class="article-meta"><span>更新日期：2026-12-22</span><span>适用平台：分流与排障</span></div>
+          </header>
+
+          <section class="callout">
+            <h2>操作前提示</h2>
+            <p style="margin:0;">如果所有节点同时无法更新订阅，先用手机 5G 热点测试，可快速区分是本地宽带问题还是机场维护。</p>
+          </section>
+
+          <div class="prose">
+            <h2>分步操作流程</h2>
+            <ol>
+              <li>第一步核对系统时间：确保电脑/手机开启「自动设置时间与时区」，时间误差超过 60 秒会导致多数协议握手失败。</li>
+              <li>第二步排查软件冲突：确认没有同时开启两个代理客户端、浏览器代理插件（如 SwitchyOmega 残留）或杀毒软件拦截。</li>
+              <li>第三步更新订阅与切换节点：在客户端刷新最新订阅，测试是否仅单个入口维护，并尝试切换不同协议节点。</li>
+              <li>第四步检查 DNS 设置：在客户端启用 Fake-IP 或加密 DNS（DoH/DoT），避免本地 ISP 的 DNS 污染导致域名解析错误。</li>
+            </ol>
+
+            <h2>配套机场与延伸阅读</h2>
+            <p>如果尚未准备好订阅链接，可先前往<a href="../recommendations/index.html">15 家首选机场推荐</a>或<a href="../rankings/index.html">价格与流量排行榜</a>挑选适合自己预算的月付方案；需要了解线路与协议区别可阅读<a href="../knowledge/iepl-relay-vs-direct.html">直连、公网中转与 IEPL 专线对比</a>及<a href="../knowledge/proxy-protocols-guide.html">主流代理协议指南</a>。</p>
+          </div>
+
+          <section style="margin-top: 1.75rem;">
+            <h2 style="font-size: 1.15rem; margin: 0 0 0.75rem;">常见问题排查</h2>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>延迟测试有数字（如 50ms）但浏览器仍然打不开网页？</summary>
+                <p>通常是浏览器插件接管了代理，或系统代理开关未打开；可先关闭所有浏览器代理扩展并确认客户端系统代理已勾选。</p>
+              </details>
+            </div>
+          </section>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="windows-clash-verge-tun-mode.html">
+                <span>更多教程 · Windows</span>
+                <strong>Windows 开启 Clash Verge Rev TUN 虚拟网卡模式教程</strong>
+              </a>
+              <a class="related-link" href="../reviews/lingdong-review.html">
+                <span>配套机场 #14</span>
+                <strong>灵动云 测评：¥20 / 月起 · 100 GB / 月</strong>
+              </a>
+              <a class="related-link" href="../blog/dns-leak-check-and-prevention.html">
+                <span>相关专题 · 安全与避坑</span>
+                <strong>什么是 DNS 泄露？如何检测并配置加密 DNS（DoH/DoT）</strong>
+              </a>
+              <a class="related-link" href="../rankings/index.html">
+                <span>横向比价</span>
+                <strong>2027 机场排行：15 家品牌价格、月流量与单 GB 均价榜</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="chatgpt-netflix-rule-routing.html">
+              <span class="pager-label">← 上一篇教程 (#29)</span>
+              <span class="pager-title">客户端自定义分流规则：为 ChatGPT 与 Netflix 指定独立节点组</span>
+            </a>
+            <a class="pager-card is-next" href="../reviews/breezenet-review.html">
+              <span class="pager-label">进入品牌测评 →</span>
+              <span class="pager-title">#1 微风网络 Breezenet 深度测评：¥8/月 200GB 专线</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回全部 30 篇教程</a><a href="../recommendations/index.html">机场推荐</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

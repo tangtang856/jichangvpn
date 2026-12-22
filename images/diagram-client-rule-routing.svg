@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="深色客户端规则模式分流图">
+  <rect width="800" height="420" rx="14" fill="#0d1322" stroke="#23304a" stroke-width="1.5"/>
+  <text x="36" y="48" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="13" font-weight="700">CLIENT ROUTING // RULE MODE</text>
+  <text x="36" y="76" fill="#f1f5f9" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700">客户端「规则模式（Rule）」流量分流图解</text>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14">
+    <rect x="44" y="186" width="160" height="72" rx="10" fill="#161f33" stroke="#334569"/>
+    <text x="124" y="218" fill="#f1f5f9" font-weight="700" text-anchor="middle">设备发起请求</text>
+    <text x="124" y="240" fill="#94a3b8" font-size="12" text-anchor="middle">浏览器 / 应用</text>
+
+    <line x1="204" y1="222" x2="264" y2="222" stroke="#22d3ee" stroke-width="2.5"/>
+
+    <rect x="264" y="172" width="180" height="100" rx="10" fill="#132638" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="354" y="214" fill="#22d3ee" font-weight="700" text-anchor="middle">分流规则引擎</text>
+    <text x="354" y="238" fill="#cbd5e1" font-size="12" text-anchor="middle">域名 / GeoIP / 规则集</text>
+
+    <path d="M444 200 L516 134 L556 134" fill="none" stroke="#34d399" stroke-width="2"/>
+    <rect x="556" y="102" width="204" height="64" rx="10" fill="#102a24" stroke="#34d399"/>
+    <text x="658" y="130" fill="#34d399" font-weight="700" text-anchor="middle">境内网站 → DIRECT</text>
+    <text x="658" y="150" fill="#cbd5e1" font-size="12" text-anchor="middle">本地直连，不消耗流量</text>
+
+    <path d="M444 222 L556 222" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    <rect x="556" y="190" width="204" height="64" rx="10" fill="#132638" stroke="#22d3ee"/>
+    <text x="658" y="218" fill="#22d3ee" font-weight="700" text-anchor="middle">海外检索/办公 → PROXY</text>
+    <text x="658" y="238" fill="#cbd5e1" font-size="12" text-anchor="middle">按策略组走最优节点</text>
+
+    <path d="M444 244 L516 310 L556 310" fill="none" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="556" y="278" width="204" height="64" rx="10" fill="#291f10" stroke="#fbbf24"/>
+    <text x="658" y="306" fill="#fbbf24" font-weight="700" text-anchor="middle">流媒体/专项 → 指定出口</text>
+    <text x="658" y="326" fill="#cbd5e1" font-size="12" text-anchor="middle">固定解锁地区节点</text>
+  </g>
+</svg>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Android 手机设置「分应用代理」让国内 App 完全直连教程 | jichangvpn.wiki</title>
+    <meta name="description" content="不想让微信、淘宝、银行或网盘经过代理虚拟网卡？教你利用安卓客户端的「分应用代理（白名单/黑名单）」彻底隔离国内应用。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/tutorials/android-per-app-proxy.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <meta property="og:site_name" content="jichangvpn.wiki" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Android 手机设置「分应用代理」让国内 App 完全直连教程" />
+    <meta property="og:description" content="不想让微信、淘宝、银行或网盘经过代理虚拟网卡？教你利用安卓客户端的「分应用代理（白名单/黑名单）」彻底隔离国内应用。" />
+    <meta property="og:url" content="https://jichangvpn.wiki/tutorials/android-per-app-proxy.html" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Android 手机设置「分应用代理」让国内 App 完全直连教程","description":"不想让微信、淘宝、银行或网盘经过代理虚拟网卡？教你利用安卓客户端的「分应用代理（白名单/黑名单）」彻底隔离国内应用。","step":[{"@type":"HowToStep","position":1,"name":"步骤 1","text":"打开安卓客户端（Clash Meta / FlClash / v2rayNG / NekoBox）的「设置 → 访问控制 / 分应用代理」。"},{"@type":"HowToStep","position":2,"name":"步骤 2","text":"若只用少数海外 App，推荐选「仅允许已选应用（白名单模式）」，只勾选浏览器与常用海外 App。"},{"@type":"HowToStep","position":3,"name":"步骤 3","text":"若希望默认全局分流、仅排除特定国内应用，则选「绕过已选应用（黑名单模式）」，勾选银行、网盘与国内影音 App。"},{"@type":"HowToStep","position":4,"name":"步骤 4","text":"保存后重新连接 VPN，即可显著降低手机耗电并避免国内 App 误触发风控。"}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="../knowledge/index.html">知识库</a>
+          <a href="index.html" aria-current="page">使用教程</a>
+          <a href="../blog/index.html">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="index.html" aria-current="page">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html">使用教程</a></li>
+          <li><span aria-current="page">Android 手机设置「分应用代理」让国内 App 完全直连教程</span></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta">
+              <span class="badge">使用教程</span>
+              <span class="badge badge-ok">Android</span>
+              <span class="badge badge-muted">标准配置 · 约 5 分钟</span>
+            </div>
+            <h1>Android 手机设置「分应用代理」让国内 App 完全直连教程</h1>
+            <p class="lead">不想让微信、淘宝、银行或网盘经过代理虚拟网卡？教你利用安卓客户端的「分应用代理（白名单/黑名单）」彻底隔离国内应用。</p>
+            <div class="article-meta"><span>更新日期：2026-12-14</span><span>适用平台：Android</span></div>
+          </header>
+
+          <section class="callout">
+            <h2>操作前提示</h2>
+            <p style="margin:0;">白名单模式最省电、最省流量，且能彻底避免国内银行或支付 App 提示网络环境异常。</p>
+          </section>
+
+          <div class="prose">
+            <h2>分步操作流程</h2>
+            <ol>
+              <li>打开安卓客户端（Clash Meta / FlClash / v2rayNG / NekoBox）的「设置 → 访问控制 / 分应用代理」。</li>
+              <li>若只用少数海外 App，推荐选「仅允许已选应用（白名单模式）」，只勾选浏览器与常用海外 App。</li>
+              <li>若希望默认全局分流、仅排除特定国内应用，则选「绕过已选应用（黑名单模式）」，勾选银行、网盘与国内影音 App。</li>
+              <li>保存后重新连接 VPN，即可显著降低手机耗电并避免国内 App 误触发风控。</li>
+            </ol>
+
+            <h2>配套机场与延伸阅读</h2>
+            <p>如果尚未准备好订阅链接，可先前往<a href="../recommendations/index.html">15 家首选机场推荐</a>或<a href="../rankings/index.html">价格与流量排行榜</a>挑选适合自己预算的月付方案；需要了解线路与协议区别可阅读<a href="../knowledge/iepl-relay-vs-direct.html">直连、公网中转与 IEPL 专线对比</a>及<a href="../knowledge/proxy-protocols-guide.html">主流代理协议指南</a>。</p>
+          </div>
+
+          <section style="margin-top: 1.75rem;">
+            <h2 style="font-size: 1.15rem; margin: 0 0 0.75rem;">常见问题排查</h2>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>开启白名单模式后浏览器能上外网但某款 App 打不开？</summary>
+                <p>回到分应用代理列表，确认已将该海外 App 及其依赖的 Google Play 服务勾选进白名单。</p>
+              </details>
+            </div>
+          </section>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="android-tv-proxy-setup.html">
+                <span>更多教程 · 路由器与TV</span>
+                <strong>安卓电视 / 电视盒子配置代理客户端观看 4K 流媒体教程</strong>
+              </a>
+              <a class="related-link" href="../reviews/flashleap-review.html">
+                <span>配套机场 #7</span>
+                <strong>闪跃 FlashLeap 测评：¥24 / 月起 · 150 GB / 月</strong>
+              </a>
+              <a class="related-link" href="../blog/campus-network-qos-workaround.html">
+                <span>相关专题 · 办公与场景实战</span>
+                <strong>高校校园网晚间限速严重，哪些协议与节点更能抗干扰？</strong>
+              </a>
+              <a class="related-link" href="../rankings/index.html">
+                <span>横向比价</span>
+                <strong>2027 机场排行：15 家品牌价格、月流量与单 GB 均价榜</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="android-nekobox-setup.html">
+              <span class="pager-label">← 上一篇教程 (#22)</span>
+              <span class="pager-title">Android 使用 NekoBox 配置 VLESS 与 Hysteria2 节点教程</span>
+            </a>
+            <a class="pager-card is-next" href="openwrt-openclash-setup.html">
+              <span class="pager-label">下一篇教程 (#24) →</span>
+              <span class="pager-title">OpenWrt 软路由安装 OpenClash 并导入机场订阅教程</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回全部 30 篇教程</a><a href="../recommendations/index.html">机场推荐</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

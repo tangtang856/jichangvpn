@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Android 使用 Clash Meta for Android 导入订阅与分流教程 | jichangvpn.wiki</title>
+    <meta name="description" content="安卓端最常用的开源 Clash 内核客户端配置指南：下载 arm64 版本、导入订阅、设置规则分流与防止系统后台杀进程。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/tutorials/android-clash-meta-setup.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <meta property="og:site_name" content="jichangvpn.wiki" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Android 使用 Clash Meta for Android 导入订阅与分流教程" />
+    <meta property="og:description" content="安卓端最常用的开源 Clash 内核客户端配置指南：下载 arm64 版本、导入订阅、设置规则分流与防止系统后台杀进程。" />
+    <meta property="og:url" content="https://jichangvpn.wiki/tutorials/android-clash-meta-setup.html" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Android 使用 Clash Meta for Android 导入订阅与分流教程","description":"安卓端最常用的开源 Clash 内核客户端配置指南：下载 arm64 版本、导入订阅、设置规则分流与防止系统后台杀进程。","step":[{"@type":"HowToStep","position":1,"name":"步骤 1","text":"下载适配手机芯片（绝大多数现代安卓机为 arm64-v8a）的 Clash Meta for Android 安装包并安装。"},{"@type":"HowToStep","position":2,"name":"步骤 2","text":"打开 App 进入「配置」→ 点击右上角「+」→「从 URL 导入」，粘贴机场 Clash 订阅链接并设置自动更新（如 1440 分钟）。"},{"@type":"HowToStep","position":3,"name":"步骤 3","text":"保存后点选该配置使其前面出现选中圆点，返回首页点击「已停止」卡片启动连接。"},{"@type":"HowToStep","position":4,"name":"步骤 4","text":"进入「代理」页确认模式为「规则模式」，点击测速图标选择低延迟节点。"}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="../knowledge/index.html">知识库</a>
+          <a href="index.html" aria-current="page">使用教程</a>
+          <a href="../blog/index.html">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="index.html" aria-current="page">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html">使用教程</a></li>
+          <li><span aria-current="page">Android 使用 Clash Meta for Android 导入订阅与分流教程</span></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta">
+              <span class="badge">使用教程</span>
+              <span class="badge badge-ok">Android</span>
+              <span class="badge badge-muted">新手友好 · 约 5 分钟</span>
+            </div>
+            <h1>Android 使用 Clash Meta for Android 导入订阅与分流教程</h1>
+            <p class="lead">安卓端最常用的开源 Clash 内核客户端配置指南：下载 arm64 版本、导入订阅、设置规则分流与防止系统后台杀进程。</p>
+            <div class="article-meta"><span>更新日期：2026-12-21</span><span>适用平台：Android</span></div>
+          </header>
+
+          <section class="callout">
+            <h2>操作前提示</h2>
+            <p style="margin:0;">务必在手机「设置 → 应用管理 → 电池」中将其设为「无限制」，避免熄屏后断连。</p>
+          </section>
+
+          <div class="prose">
+            <h2>分步操作流程</h2>
+            <ol>
+              <li>下载适配手机芯片（绝大多数现代安卓机为 arm64-v8a）的 Clash Meta for Android 安装包并安装。</li>
+              <li>打开 App 进入「配置」→ 点击右上角「+」→「从 URL 导入」，粘贴机场 Clash 订阅链接并设置自动更新（如 1440 分钟）。</li>
+              <li>保存后点选该配置使其前面出现选中圆点，返回首页点击「已停止」卡片启动连接。</li>
+              <li>进入「代理」页确认模式为「规则模式」，点击测速图标选择低延迟节点。</li>
+            </ol>
+
+            <h2>配套机场与延伸阅读</h2>
+            <p>如果尚未准备好订阅链接，可先前往<a href="../recommendations/index.html">15 家首选机场推荐</a>或<a href="../rankings/index.html">价格与流量排行榜</a>挑选适合自己预算的月付方案；需要了解线路与协议区别可阅读<a href="../knowledge/iepl-relay-vs-direct.html">直连、公网中转与 IEPL 专线对比</a>及<a href="../knowledge/proxy-protocols-guide.html">主流代理协议指南</a>。</p>
+          </div>
+
+          <section style="margin-top: 1.75rem;">
+            <h2 style="font-size: 1.15rem; margin: 0 0 0.75rem;">常见问题排查</h2>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>安装时提示「应用未安装」或架构不兼容？</summary>
+                <p>请改下载 universal（通用架构）安装包，或卸载旧版签名不一致的 Clash 客户端后再装。</p>
+              </details>
+            </div>
+          </section>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="android-nekobox-setup.html">
+                <span>更多教程 · Android</span>
+                <strong>Android 使用 NekoBox 配置 VLESS 与 Hysteria2 节点教程</strong>
+              </a>
+              <a class="related-link" href="../reviews/feimaoyun-review.html">
+                <span>配套机场 #3</span>
+                <strong>飞猫云 测评：¥7 / 月起 · 150 GB / 月</strong>
+              </a>
+              <a class="related-link" href="../blog/hbo-max-prime-video-unlock.html">
+                <span>相关专题 · 流媒体与AI解锁</span>
+                <strong>HBO Max 与 Amazon Prime Video 常见地区限制说明</strong>
+              </a>
+              <a class="related-link" href="../rankings/index.html">
+                <span>横向比价</span>
+                <strong>2027 机场排行：15 家品牌价格、月流量与单 GB 均价榜</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="ios-sing-box-sfi-setup.html">
+              <span class="pager-label">← 上一篇教程 (#18)</span>
+              <span class="pager-title">iOS 使用 sing-box（SFI）配置现代协议节点教程</span>
+            </a>
+            <a class="pager-card is-next" href="android-v2rayng-setup.html">
+              <span class="pager-label">下一篇教程 (#20) →</span>
+              <span class="pager-title">Android 使用 v2rayNG 导入机场订阅与分应用代理教程</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回全部 30 篇教程</a><a href="../recommendations/index.html">机场推荐</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

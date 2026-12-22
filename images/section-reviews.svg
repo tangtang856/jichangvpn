@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="机场测评栏目封面图">
+  <rect width="640" height="360" rx="12" fill="#f0fdf4"/>
+  <rect x="44" y="42" width="552" height="276" rx="12" fill="#ffffff" stroke="#bbf7d0" stroke-width="2"/>
+  <text x="76" y="92" fill="#0f172a" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700">单家服务深度测评记录</text>
+  <polyline points="84,250 164,210 244,226 324,162 404,174 484,136 552,148" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="164" cy="210" r="6" fill="#16a34a"/>
+  <circle cx="324" cy="162" r="6" fill="#16a34a"/>
+  <circle cx="484" cy="136" r="6" fill="#16a34a"/>
+  <text x="76" y="292" fill="#64748b" font-family="system-ui, sans-serif" font-size="14">晚高峰延迟 · 吞吐速度 · 解锁状态 · 优缺点汇总</text>
+</svg>

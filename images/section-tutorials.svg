@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="使用教程栏目封面图">
+  <rect width="640" height="360" rx="12" fill="#ecfeff"/>
+  <rect x="44" y="42" width="552" height="276" rx="12" fill="#ffffff" stroke="#a5f3fc" stroke-width="2"/>
+  <text x="76" y="92" fill="#0f172a" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700">多平台客户端分步教程</text>
+  <g transform="translate(76, 130)" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <circle cx="24" cy="24" r="20" fill="#0f4c81"/>
+    <text x="24" y="30" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">1</text>
+    <text x="60" y="30" fill="#0f172a" font-size="16" font-weight="600">安装适配客户端（Windows / macOS / iOS / Android）</text>
+
+    <circle cx="24" cy="84" r="20" fill="#0284c7"/>
+    <text x="24" y="90" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">2</text>
+    <text x="60" y="90" fill="#0f172a" font-size="16" font-weight="600">复制订阅链接并完成首次节点拉取</text>
+
+    <circle cx="24" cy="144" r="20" fill="#0ea5e9"/>
+    <text x="24" y="150" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">3</text>
+    <text x="60" y="150" fill="#0f172a" font-size="16" font-weight="600">开启规则模式分流与日常测速维护</text>
+  </g>
+</svg>

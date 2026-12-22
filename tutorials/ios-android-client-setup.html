@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>手机端 iOS 与 Android 机场使用教程：订阅导入与日常省电技巧 | jichangvpn.wiki</title>
+    <meta name="description" content="梳理 iOS 与 Android 手机导入机场订阅、开启分流规则、避免后台断流与控制手机耗电的实用步骤。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/tutorials/ios-android-client-setup.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="../knowledge/index.html">知识库</a>
+          <a href="index.html" aria-current="page">使用教程</a>
+          <a href="../blog/index.html">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="index.html" aria-current="page">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol><li><a href="../index.html">首页</a></li><li><a href="index.html">使用教程</a></li><li><span aria-current="page">手机端配置与省电建议</span></li></ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta"><span class="badge">使用教程</span><span class="badge badge-muted">iOS / Android · 约 5 分钟</span></div>
+            <h1>手机端 iOS 与 Android 机场客户端配置与省电分流建议</h1>
+            <p class="lead">扫码导入订阅、保持规则分流并合理设置后台保活，Wi-Fi 与 5G 切换更稳定。</p>
+            <div class="article-meta"><span>发布：2026-12-09</span><span>更新：2026-12-19</span></div>
+          </header>
+
+          <div class="prose">
+            <h2>iOS 端配置要点</h2>
+            <ol>
+              <li>在对应区域 App Store 安装常用代理客户端（如 Shadowrocket、Stash 或 sing-box 系工具）；</li>
+              <li>扫码或粘贴订阅 URL 导入，将全局路由设为<strong>配置（Config）</strong>分流；</li>
+              <li>首次连接按系统提示授权添加 VPN 描述文件。</li>
+            </ol>
+            <h2>Android 端配置与省电建议</h2>
+            <ol>
+              <li>下载适配 <code>arm64-v8a</code> 的官方开源安装包；</li>
+              <li>在系统电池设置中将客户端设为「无限制」，避免锁屏断流；</li>
+              <li>切勿长期开启全局模式，可明显降低耗电。桌面端请见<a href="clash-verge-quickstart.html">Windows / macOS 快速上手</a>。</li>
+            </ol>
+          </div>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="windows-flclash-quickstart.html">
+                <span>更多教程 · Windows</span>
+                <strong>Windows 安装与配置 FlClash 新手入门指南</strong>
+              </a>
+              <a class="related-link" href="../reviews/twilight-review.html">
+                <span>配套机场 #2</span>
+                <strong>暮光网络 测评：¥20 / 月起 · 120 GB / 月</strong>
+              </a>
+              <a class="related-link" href="../blog/brand-twilight-guide.html">
+                <span>相关专题 · 品牌解析</span>
+                <strong>暮光网络怎么样？¥20/月起含 120 GB/月 套餐价格、线路与适用人群解析</strong>
+              </a>
+              <a class="related-link" href="../rankings/index.html">
+                <span>横向比价</span>
+                <strong>2027 机场排行：15 家品牌价格、月流量与单 GB 均价榜</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="clash-verge-quickstart.html">
+              <span class="pager-label">← 上一篇教程 (#1)</span>
+              <span class="pager-title">Windows / macOS 桌面端快速上手：导入订阅与开启规则分流</span>
+            </a>
+            <a class="pager-card is-next" href="windows-clash-verge-tun-mode.html">
+              <span class="pager-label">下一篇教程 (#3) →</span>
+              <span class="pager-title">Windows 开启 Clash Verge Rev TUN 虚拟网卡模式教程</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回使用教程</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

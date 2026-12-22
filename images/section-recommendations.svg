@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="机场推荐栏目封面图">
+  <rect width="640" height="360" rx="12" fill="#eff6ff"/>
+  <rect x="44" y="42" width="552" height="276" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="72" y="74" width="146" height="32" rx="16" fill="#0f4c81"/>
+  <text x="145" y="95" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="600" text-anchor="middle">首选机场推荐</text>
+  <rect x="72" y="132" width="156" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="242" y="132" width="156" height="148" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="412" y="132" width="156" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">
+    <text x="150" y="174" fill="#0f172a" font-size="16" font-weight="700">新手入门</text>
+    <text x="150" y="204" fill="#64748b" font-size="13">低门槛 · 按量包</text>
+    <text x="320" y="174" fill="#1d4ed8" font-size="16" font-weight="700">稳定办公</text>
+    <text x="320" y="204" fill="#334155" font-size="13">IEPL 专线 · 低丢包</text>
+    <text x="490" y="174" fill="#0f172a" font-size="16" font-weight="700">流媒体解锁</text>
+    <text x="490" y="204" fill="#64748b" font-size="13">4K 缓冲 · 多区域</text>
+  </g>
+</svg>

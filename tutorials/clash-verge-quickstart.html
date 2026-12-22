@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>桌面端机场客户端使用教程：订阅导入、规则分流与测速排障 | jichangvpn.wiki</title>
+    <meta name="description" content="手把手教你如何在 Windows 与 macOS 桌面端导入机场订阅链接、启用规则模式分流与排查常见连接问题。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/tutorials/clash-verge-quickstart.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="../knowledge/index.html">知识库</a>
+          <a href="index.html" aria-current="page">使用教程</a>
+          <a href="../blog/index.html">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="index.html" aria-current="page">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol><li><a href="../index.html">首页</a></li><li><a href="index.html">使用教程</a></li><li><span aria-current="page">桌面端快速上手</span></li></ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta"><span class="badge">使用教程</span><span class="badge badge-muted">Windows / macOS · 约 5 分钟</span></div>
+            <h1>Windows / macOS 桌面端快速上手：导入订阅与开启规则分流</h1>
+            <p class="lead">按四步完成客户端安装、订阅导入、规则模式分流与连通验证。</p>
+            <div class="article-meta"><span>发布：2026-12-07</span><span>更新：2026-12-20</span></div>
+          </header>
+
+          <figure class="article-cover">
+            <img src="../images/diagram-client-rule-routing.svg" alt="深色客户端规则模式（Rule）流量分流图" width="800" height="420" loading="eager" />
+            <figcaption>图：开启规则模式后，境内网站走本地直连，海外请求才经由机场节点转发</figcaption>
+          </figure>
+
+          <div class="prose">
+            <h2>第一步：安装适配客户端</h2>
+            <p>选择持续维护的现代开源客户端（如 Clash Verge Rev 或 sing-box 系工具），区分 Windows x64 与 macOS Apple Silicon / Intel 版本。</p>
+            <h2>第二步：复制并保管好订阅链接</h2>
+            <p>在机场后台复制 Clash 订阅链接，切勿公开截图；如不慎泄露请立即在后台重置。</p>
+            <h2>第三步：导入配置并保持「规则模式（Rule）」</h2>
+            <p>粘贴订阅 URL 导入并激活，确认运行模式为<strong>规则（Rule）</strong>，测速选择低延迟 1x 倍率亚太节点。</p>
+            <h2>第四步：打开系统代理并验证</h2>
+            <p>开启系统代理开关，分别测试境内常用网站直连与海外网站连通性。手机端配置见<a href="ios-android-client-setup.html">iOS 与 Android 教程</a>。</p>
+          </div>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="windows-v2rayn-setup.html">
+                <span>更多教程 · Windows</span>
+                <strong>Windows 使用 v2rayN 导入机场订阅与路由分流教程</strong>
+              </a>
+              <a class="related-link" href="../reviews/breezenet-review.html">
+                <span>配套机场 #1</span>
+                <strong>微风网络 Breezenet 测评：¥8 / 月起 · 200 GB / 月</strong>
+              </a>
+              <a class="related-link" href="../blog/how-to-choose-preferred-airport.html">
+                <span>相关专题 · 预算与性价比</span>
+                <strong>2027 首选机场推荐选购框架：普通读者避开踩坑的 6 个检查点</strong>
+              </a>
+              <a class="related-link" href="../rankings/index.html">
+                <span>横向比价</span>
+                <strong>2027 机场排行：15 家品牌价格、月流量与单 GB 均价榜</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="index.html">
+              <span class="pager-label">← 返回教程目录</span>
+              <span class="pager-title">查看全部 30 篇多平台使用教程</span>
+            </a>
+            <a class="pager-card is-next" href="ios-android-client-setup.html">
+              <span class="pager-label">下一篇教程 (#2) →</span>
+              <span class="pager-title">手机端 iOS 与 Android 机场客户端配置与省电分流建议</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回使用教程</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

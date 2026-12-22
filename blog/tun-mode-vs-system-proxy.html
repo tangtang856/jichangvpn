@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>系统代理（System Proxy）与 TUN 虚拟网卡模式该如何取舍？ | jichangvpn.wiki</title>
+    <meta name="description" content="对比两者的接管范围、资源占用与兼容性，给出日常办公与开发者的最佳实践。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/blog/tun-mode-vs-system-proxy.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"系统代理（System Proxy）与 TUN 虚拟网卡模式该如何取舍？","description":"对比两者的接管范围、资源占用与兼容性，给出日常办公与开发者的最佳实践。","datePublished":"2026-11-18","dateModified":"2026-11-18","author":{"@type":"Organization","name":"jichangvpn.wiki 编辑部"},"mainEntityOfPage":"https://jichangvpn.wiki/blog/tun-mode-vs-system-proxy.html"}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="../knowledge/index.html">知识库</a>
+          <a href="../tutorials/index.html">使用教程</a>
+          <a href="index.html" aria-current="page">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="../knowledge/index.html">知识库</a></li>
+          <li><a href="../tutorials/index.html">使用教程</a></li>
+          <li><a href="index.html" aria-current="page">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="index.html">博客文章</a></li>
+          <li><span aria-current="page">系统代理（System Proxy）与 TUN 虚拟网卡模式该如何取舍？</span></li>
+        </ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta"><span class="badge">协议与客户端进阶</span><span class="badge badge-muted">专题文章</span></div>
+            <h1>系统代理（System Proxy）与 TUN 虚拟网卡模式该如何取舍？</h1>
+            <p class="lead">对比两者的接管范围、资源占用与兼容性，给出日常办公与开发者的最佳实践。</p>
+            <div class="article-meta"><span>发布日期：2026-11-18</span><span>栏目：博客文章 · 协议与客户端进阶</span></div>
+          </header>
+
+          <section class="callout">
+            <h2>核心结论速览</h2>
+            <ul>
+              <li>围绕「系统代理（System Proxy）与 TUN 虚拟网卡模式该如何取舍？」，最关键的判断标准是结合自身本地宽带（电信/联通/移动）与主力使用时段做实测。</li>
+              <li>优先选择支持月付试用、明示流量倍率且兼容开源现代客户端的服务方案。</li>
+              <li>如需直接对比 15 家主流服务的起步价与月度流量，可前往<a href="../rankings/index.html">机场排行矩阵</a>一键排序。</li>
+            </ul>
+          </section>
+
+          <div class="prose">
+            <h2>一、问题背景与核心观察</h2>
+            <p>对比两者的接管范围、资源占用与兼容性，给出日常办公与开发者的最佳实践。在实际使用机场节点的过程中，普通读者常常只关注表面宣传的节点数量或凌晨测速峰值，却忽略了晚高峰（20:00–23:30）丢包率、节点流量倍率与客户端分流规则这三项真正影响长期体验的底层因素。</p>
+
+            <h2>二、面向普通读者的实操建议</h2>
+            <ol>
+              <li><strong>明确预算与流量档位</strong>：轻度与入门用户可参考微风网络 Breezenet（¥8/月 200GB）、飞猫云（¥7/月 150GB）或飞V（¥4.9/月 100GB）；高稳定办公与纯专线需求可重点考察大佬云（¥18/月 180GB）、无忧（¥19/月 100GB）、闪跃 FlashLeap（¥24/月 150GB）与隐形人（¥24/月 144GB）。</li>
+              <li><strong>善用规则分流减少消耗</strong>：无论桌面端还是手机端，都建议保持「规则模式（Rule）」而非全局代理，确保国内常用网站与应用直连（详见<a href="../tutorials/index.html">30 篇多平台使用教程</a>）。</li>
+              <li><strong>建立主备组合思维</strong>：对稳定度敏感的工作与学习场景，建议保留一家低价或按量不限时备用节点，遇到单家入口维护时可 10 秒内无缝切换。</li>
+            </ol>
+
+            <h2>三、相关阅读推荐</h2>
+            <ul>
+              <li>上一专题：<a href="url-test-pros-and-cons.html">开启「自动选择最快节点」反而触发账号风控？利弊分析</a></li>
+              <li>下一专题：<a href="airport-shutdown-warning-signs.html">如何提前识别机场跑路前兆？老用户总结的 5 个危险信号</a></li>
+              <li>方案对比：<a href="../recommendations/index.html">15 家首选机场推荐完整清单</a></li>
+              <li>基础科普：<a href="../knowledge/iepl-relay-vs-direct.html">直连、公网中转与 IEPL 专线有什么区别</a></li>
+            </ul>
+          </div>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="mihomo-clash-kernel-evolution.html">
+                <span>同专题 · 协议与客户端进阶</span>
+                <strong>Clash Meta（Mihomo）内核演进：为什么建议尽快告别老版 Clash</strong>
+              </a>
+              <a class="related-link" href="sing-box-ecosystem-overview.html">
+                <span>延伸阅读 · 协议与客户端进阶</span>
+                <strong>sing-box 生态全景：桌面、手机与路由器客户端一览</strong>
+              </a>
+              <a class="related-link" href="../reviews/twilight-review.html">
+                <span>实测推荐 #2</span>
+                <strong>暮光网络 深度测评：¥20 / 月起 · 120 GB / 月</strong>
+              </a>
+              <a class="related-link" href="../tutorials/android-nekobox-setup.html">
+                <span>配套教程 · Android</span>
+                <strong>Android 使用 NekoBox 配置 VLESS 与 Hysteria2 节点教程</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="url-test-pros-and-cons.html">
+              <span class="pager-label">← 上一篇 (#81)</span>
+              <span class="pager-title">开启「自动选择最快节点」反而触发账号风控？利弊分析</span>
+            </a>
+            <a class="pager-card is-next" href="airport-shutdown-warning-signs.html">
+              <span class="pager-label">下一篇 (#83) →</span>
+              <span class="pager-title">如何提前识别机场跑路前兆？老用户总结的 5 个危险信号</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回全部 100 篇文章</a><a href="../rankings/index.html">机场排行</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

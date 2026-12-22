@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="知识库栏目封面图">
+  <rect width="640" height="360" rx="12" fill="#f8fafc"/>
+  <rect x="44" y="42" width="552" height="276" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="76" y="92" fill="#0f172a" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700">机场节点基础知识库</text>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15">
+    <rect x="76" y="124" width="224" height="66" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="188" y="162" fill="#1e3a8a" font-weight="600" text-anchor="middle">中转 vs 直连 vs IEPL</text>
+    <rect x="336" y="124" width="224" height="66" rx="10" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="448" y="162" fill="#155e75" font-weight="600" text-anchor="middle">Shadowsocks / Trojan / VLESS</text>
+    <rect x="76" y="212" width="224" height="66" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="188" y="250" fill="#166534" font-weight="600" text-anchor="middle">流媒体解锁与 DNS 机制</text>
+    <rect x="336" y="212" width="224" height="66" rx="10" fill="#fefce8" stroke="#fde047"/>
+    <text x="448" y="250" fill="#854d0e" font-weight="600" text-anchor="middle">倍率计费与隐私安全常识</text>
+  </g>
+</svg>

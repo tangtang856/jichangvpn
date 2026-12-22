@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shadowsocks、Trojan、VLESS 与 Hysteria2 协议区别与客户端支持 | jichangvpn.wiki</title>
+    <meta name="description" content="从兼容性、抗丢包表现、耗电与客户端支持角度，对比 Shadowsocks、Trojan、VLESS Reality 与 Hysteria2 协议。" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://jichangvpn.wiki/knowledge/proxy-protocols-guide.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <div class="dock-shell">
+      <header class="dock">
+        <a class="dock-brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28" /><span>机场节点枢纽</span><span class="dock-domain">jichangvpn.wiki</span></a>
+        <nav class="dock-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../recommendations/index.html">机场推荐</a>
+          <a href="../rankings/index.html">机场排行</a>
+          <a href="../reviews/index.html">机场测评</a>
+          <a href="index.html" aria-current="page">知识库</a>
+          <a href="../tutorials/index.html">使用教程</a>
+          <a href="../blog/index.html">博客文章</a>
+        </nav>
+        <div class="dock-actions">
+          <a class="dock-btn dock-btn-contact" href="../contact/index.html">联络我们</a>
+          <a class="dock-btn" href="../search/index.html">搜索</a>
+          <button type="button" class="menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav">菜单</button>
+        </div>
+      </header>
+      <nav id="mobile-nav" class="nav-mobile" aria-label="移动端导航">
+        <ul>
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../recommendations/index.html">机场推荐</a></li>
+          <li><a href="../rankings/index.html">机场排行</a></li>
+          <li><a href="../reviews/index.html">机场测评</a></li>
+          <li><a href="index.html" aria-current="page">知识库</a></li>
+          <li><a href="../tutorials/index.html">使用教程</a></li>
+          <li><a href="../blog/index.html">博客文章</a></li>
+          <li><a href="../tags/index.html">标签归档</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content" class="wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <ol><li><a href="../index.html">首页</a></li><li><a href="index.html">知识库</a></li><li><span aria-current="page">主流代理协议对比</span></li></ol>
+      </nav>
+
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="card-meta"><span class="badge">知识库</span><span class="badge badge-muted">协议基础 · 入门</span></div>
+            <h1>主流代理协议对比：Shadowsocks、Trojan、VLESS 与 Hysteria2 怎么选</h1>
+            <p class="lead">无需背诵加密算法细节，一表看懂四种常见协议的客户端兼容性与弱网表现。</p>
+            <div class="article-meta"><span>发布：2026-12-06</span><span>更新：2026-12-17</span></div>
+          </header>
+
+          <section class="callout">
+            <h2>核心概念速览</h2>
+            <p style="margin: 0;">专线/中转机场配 Shadowsocks 或 Trojan 成熟省心；直连或高丢包弱网环境，VLESS Reality 与基于 QUIC 的 Hysteria2 提速更明显。</p>
+          </section>
+
+          <div class="prose">
+            <table>
+              <thead><tr><th>协议</th><th>特点</th><th>优势</th><th>注意项</th></tr></thead>
+              <tbody>
+                <tr><td>Shadowsocks</td><td>轻量加密</td><td>兼容性最广、省电</td><td>依赖优质中转或专线</td></tr>
+                <tr><td>Trojan</td><td>标准 TLS 伪装</td><td>稳定性高、客户端全支持</td><td>握手开销略高于 SS</td></tr>
+                <tr><td>VLESS Reality</td><td>现代 TLS 伪装</td><td>抗探测能力强</td><td>需新版客户端内核</td></tr>
+                <tr><td>Hysteria2</td><td>基于 UDP / QUIC</td><td>高丢包弱网提速显著</td><td>部分校园/公司网限 UDP</td></tr>
+              </tbody>
+            </table>
+            <p>配套客户端配置请查看<a href="../tutorials/clash-verge-quickstart.html">桌面端快速上手教程</a>，线路对比见<a href="iepl-relay-vs-direct.html">直连、中转与 IEPL 专线区别</a>。</p>
+          </div>
+        
+          <!-- AUTO-INTERNAL-NAV-START -->
+          <section class="related-box" aria-label="相关推荐阅读">
+            <h2>相关推荐阅读与站内直达</h2>
+            <div class="related-grid">
+              <a class="related-link" href="iepl-relay-vs-direct.html">
+                <span>知识库关联</span>
+                <strong>直连、公网中转与 IEPL 专线有什么区别？一张图看懂机场线路</strong>
+              </a>
+              <a class="related-link" href="../recommendations/index.html">
+                <span>选型直达</span>
+                <strong>首选机场推荐：15 家机场节点价格与流量方案</strong>
+              </a>
+              <a class="related-link" href="../reviews/breezenet-review.html">
+                <span>热门实测 #1</span>
+                <strong>微风网络 Breezenet 深度测评：¥8/月 200GB IEPL 专线</strong>
+              </a>
+              <a class="related-link" href="../blog/how-to-choose-preferred-airport.html">
+                <span>避坑指南</span>
+                <strong>2027 首选机场推荐选购框架：普通读者避开踩坑的 6 个检查点</strong>
+              </a>
+            </div>
+          </section>
+
+          <nav class="article-pager" aria-label="上一篇与下一篇导航">
+            <a class="pager-card" href="iepl-relay-vs-direct.html">
+              <span class="pager-label">← 上一篇词条</span>
+              <span class="pager-title">直连、公网中转与 IEPL 专线有什么区别？一张图看懂机场线路</span>
+            </a>
+            <a class="pager-card is-next" href="../tutorials/clash-verge-quickstart.html">
+              <span class="pager-label">进入实操教程 →</span>
+              <span class="pager-title">Windows / macOS 桌面端快速上手：导入订阅与开启规则分流</span>
+            </a>
+          </nav>
+          <!-- AUTO-INTERNAL-NAV-END -->
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>&copy; 2027 机场节点枢纽 (jichangvpn.wiki)</span>
+        <nav class="footer-nav"><a href="index.html">返回知识库</a><a href="../index.html">返回首页</a></nav>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>
